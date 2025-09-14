@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pastelería Mil Sabores - 50 Años de Dulzura</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <!-- css -->
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+<header class="header sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-light custom-navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="#" onclick="location.reload()">
+          <img src="img/logo.png" alt="Pastelería Mil Sabores" class="navbar-logo" />
+          <span class="ms-2 brand-text">Mil Sabores</span>
+        </a>
+
+        <!-- Botones Login / Register / Carrito / Logout -->
+        <div id="userActions" class="d-flex align-items-center gap-2">
+          <button id="loginBtn" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+          </button>
+          <button id="registerBtn" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#registerModal">
+            <i class="fas fa-user-plus"></i> Registrarse
+          </button>
+          <button class="btn btn-warning btn-sm position-relative" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i> Carrito
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+          </button>
+          <button id="logoutBtn" class="btn btn-danger btn-sm d-none" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- inicio Section -->
+  <section class="hero py-5 bg-light">
+    <div class="container text-center">
+      <h1 class="hero-title">50 Años Endulzando Chile</h1>
+      <p class="hero-description">Desde 1973, creando momentos dulces e inolvidables. Famosos por nuestro récord Guinness en 1995 con la torta más grande del mundo.</p>
+      <button class="btn btn-primary btn-lg" onclick="document.getElementById('productos').scrollIntoView()">
+        <i class="fas fa-cake"></i> Ver Productos
+      </button>
+    </div>
+  </section>
+
+  <!-- buscar Section -->
+  <section class="py-4 bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-search"></i></span>
+            <input type="text" class="form-control" id="searchInput" placeholder="Buscar productos..." />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- productos Section -->
+  <section id="productos" class="section py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Nuestros Productos</h2>
+
+      <!-- filtros-->
+      <div class="row justify-content-center mb-4">
+        <div class="col-12">
+          <div class="d-flex flex-wrap justify-content-center gap-2" id="filters">
+            <button class="btn btn-outline-primary filter-btn active" data-category="all">Todos</button>
+            <button class="btn btn-outline-primary filter-btn" data-category="tortas-cuadradas">Tortas Cuadradas</button>
+            <button class="btn btn-outline-primary filter-btn" data-category="tortas-circulares">Tortas Circulares</button>
+            <button class="btn btn-outline-primary filter-btn" data-category="postres-individuales">Postres Individuales</button>
+            <button class="btn btn-outline-primary filter-btn" data-category="sin-azucar">Sin Azúcar</button>
+            <button class="btn btn-outline-primary filter-btn" data-category="sin-gluten">Sin Gluten</button>
+            <button class="btn btn-outline-primary filter-btn" data-category="vegana">Vegana</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- producto Grid -->
+      <div class="row" id="productsGrid">
+        <!-- Productos cargados por JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog  -->
+  <section id="blog" class="section py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Blog de Repostería</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+              <div class="blog-icon mb-3">📝</div>
+              <h5 class="card-title">Secretos de la Repostería Tradicional</h5>
+              <p class="card-text">Descubre las técnicas ancestrales que han hecho famosa a la repostería chilena.</p>
+              <button class="btn btn-primary">Leer Más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+              <div class="blog-icon mb-3">👨‍🎓</div>
+              <h5 class="card-title">Consejos de Estudiantes DuocUC</h5>
+              <p class="card-text">Nuestros estudiantes en práctica comparten sus mejores tips y trucos.</p>
+              <button class="btn btn-primary">Leer Más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+              <div class="blog-icon mb-3">🏆</div>
+              <h5 class="card-title">Historia del Récord Guinness 1995</h5>
+              <p class="card-text">Revive la historia de cómo ayudamos a crear la torta más grande del mundo.</p>
+              <button class="btn btn-primary">Leer Más</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- fin de pagina -->
+  <section id="nosotros" class="section py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">Nuestra Historia</h2>
+          <p class="lead">50 años de tradición y excelencia en repostería</p>
+          <p>Desde 1973, Pastelería Mil Sabores ha sido sinónimo de calidad y tradición en Chile. Nuestro momento más orgulloso llegó en 1995 cuando participamos en el récord Guinness de la torta más grande del mundo.</p>
+          <p>Hoy continuamos innovando mientras honramos nuestras raíces, formando nuevos talentos en gastronomía y endulzando la vida de miles de familias chilenas.</p>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="about-icon fs-1 mb-3">🎂</div>
+          <h4>Misión</h4>
+          <p>Ofrecer una experiencia dulce y memorable a nuestros clientes, proporcionando tortas y productos de repostería de alta calidad para todas las ocasiones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carrito de compra -->
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header d-flex justify-content-between align-items-center mb-3 p-3 border-bottom">
+      <h5><i class="fas fa-shopping-cart"></i> Carrito de Compras</h5>
+      <button class="btn-close" onclick="toggleCart()"></button>
+    </div>
+    <div id="cartItems" class="cart-items mb-3 px-3"></div>
+    <div id="cartTotal" class="cart-total text-center mb-3 fw-bold">Total: $0 CLP</div>
+    <button class="btn btn-success w-100 mb-3" onclick="checkout()">
+      <i class="fas fa-credit-card"></i> Finalizar Compra
+    </button>
+  </div>
+
+  
+  <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+  <!-- Login  -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form id="loginForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email:</label>
+            <input type="email" class="form-control" id="loginEmail" required />
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Contraseña:</label>
+            <input type="password" class="form-control" id="loginPassword" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form id="registerForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-user-plus"></i> Registrarse</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="registerName" class="form-label">Nombre Completo:</label>
+            <input type="text" class="form-control" id="registerName" required />
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Email:</label>
+            <input type="email" class="form-control" id="registerEmail" required />
+            <div class="form-text">Usa tu email @duoc.cl para beneficios especiales</div>
+          </div>
+          <div class="mb-3">
+            <label for="registerBirthdate" class="form-label">Fecha de Nacimiento:</label>
+            <input type="date" class="form-control" id="registerBirthdate" required />
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Contraseña:</label>
+            <input type="password" class="form-control" id="registerPassword" required />
+          </div>
+          <div class="mb-3">
+            <label for="registerCode" class="form-label">Código Promocional (opcional):</label>
+            <input type="text" class="form-control" id="registerCode" placeholder="Ej: FELICES50" />
+            <div class="form-text">Ingresa "FELICES50" para descuento especial</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success w-100">Registrarse</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- detalle producto -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Detalles del Producto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="productDetails">
+          <!-- Detalles cargados por JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer py-5 mt-5 bg-dark text-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="logo">Pastelería Mil Sabores</h5>
+          <p>50 años endulzando Chile con tradición e innovación</p>
+          <div class="social-links">
+            <a href="#" class="text-light me-2"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-light me-2"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-light me-2"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6>Contacto</h6>
+          <p><i class="fas fa-envelope"></i> contacto@milsabores.cl</p>
+          <p><i class="fas fa-phone"></i> +56 9 1234 5678</p>
+          <p><i class="fas fa-map-marker-alt"></i> Santiago, Chile</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6>Impacto Comunitario</h6>
+          <p>Orgullosos de formar talentos en DuocUC y apoyar a la comunidad local</p>
+          <p class="text-warning"><i class="fas fa-trophy"></i> Récord Guinness 1995</p>
+        </div>
+      </div>
+      <hr class="my-4" />
+      <div class="text-center">
+        <p>&copy; 2024 Pastelería Mil Sabores. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="notificationToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div id="toastMessage" class="toast-body"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
